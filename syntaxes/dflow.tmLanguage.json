@@ -1,0 +1,43 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vscode/master/extensions/json/syntaxes/json.tmLanguage.schema.json",
+  "name": "DFlow",
+  "scopeName": "source.dflow",
+  "patterns": [
+    {
+      "name": "keyword.control.dflow",
+      "match": "\\b(if|then|else|end|and|or|not)\\b"
+    },
+    {
+      "name": "keyword.other.event.dflow",
+      "match": "@[a-zA-Z0-9_.]+"
+    },
+    {
+      "name": "entity.name.function.action.dflow",
+      "match": "\\b(send|reply|react|wait|log)\\b"
+    },
+    {
+      "name": "variable.other.context.dflow",
+      "match": "\\b(message\\.[a-zA-Z_]+|user\\.[a-zA-Z_]+|channel\\.[a-zA-Z_]+)\\b"
+    },
+    {
+      "name": "string.quoted.double.dflow",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        { "name": "constant.character.escape.dflow", "match": "\\\\." }
+      ]
+    },
+    {
+      "name": "constant.numeric.dflow",
+      "match": "\\b[0-9]+\\b"
+    },
+    {
+      "name": "comment.line.double-slash.dflow",
+      "begin": "//",
+      "end": "$"
+    }
+  ],
+  "repository": {},
+  "fileTypes": ["dflow"],
+  "uuid": "6a37d6b1-ff77-4f5f-83f1-7ecb5d15dflow"
+}

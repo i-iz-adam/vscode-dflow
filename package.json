@@ -1,0 +1,44 @@
+{
+  "name": "dflow-language-support",
+  "displayName": "DFlow Script Language Support",
+  "description": "Syntax highlighting and snippets for DFlow automation scripts (.dflow)",
+  "version": "0.0.1",
+  "publisher": "yourname",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Programming Languages"],
+  "activationEvents": ["onLanguage:dflow"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "dflow",
+        "aliases": ["DFlow Script", "dflow"],
+        "extensions": [".dflow"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "dflow",
+        "scopeName": "source.dflow",
+        "path": "./syntaxes/dflow.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "dflow",
+        "path": "./snippets/dflow.json"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.2.2",
+    "vsce": "^2.15.0"
+  }
+}

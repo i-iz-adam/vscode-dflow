@@ -1,0 +1,15 @@
+{
+  "Message Created Rule": {
+    "prefix": "msgcreated",
+    "body": [
+      "@message.created",
+      "if",
+      "    author.id == ${1:123456789}",
+      "    message.content includes \"${2:Hello}\"",
+      "then",
+      "    reply \"${3:Hi there!}\"",
+      "end"
+    ],
+    "description": "Trigger when a message is created."
+  }
+}
